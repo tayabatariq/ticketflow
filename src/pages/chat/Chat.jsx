@@ -4,7 +4,6 @@ import { useAuth } from "../../context/AuthContext.jsx";
 import { toast } from "react-hot-toast";
 import api from "../../services/api.js";
 
-// ─── Constants ────────────────────────────────────────────────
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 const DAYS   = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const TIME_SLOTS = [
@@ -25,7 +24,6 @@ const MEETING_TYPE_LABELS = {
   demo:"Product Demo", followup:"Follow-up Meeting", escalation:"Issue Escalation",
 };
 
-// ─── SVG Icons ────────────────────────────────────────────────
 const Icon = ({ name, size=16, color="currentColor", style={} }) => {
   const s = { width:size, height:size, flexShrink:0, ...style };
   const paths = {
@@ -58,13 +56,11 @@ const Icon = ({ name, size=16, color="currentColor", style={} }) => {
 
 const meetingTypeIcon = (type) => ({ support:"headphones", onboarding:"rocket", demo:"info", followup:"refresh", escalation:"zap" }[type] || "calendar");
 
-// ─── Helpers ──────────────────────────────────────────────────
 const fmtDate = (d) => d ? new Date(d).toLocaleDateString("en-US",{ weekday:"short", month:"short", day:"numeric", year:"numeric" }) : "";
 const fmtFull = (d) => d ? new Date(d).toLocaleDateString("en-US",{ weekday:"long", month:"long", day:"numeric", year:"numeric" }) : "";
 function getDaysInMonth(y,m) { return new Date(y,m+1,0).getDate(); }
 function getFirstDay(y,m)    { return new Date(y,m,1).getDay(); }
 
-// ─── Badges ───────────────────────────────────────────────────
 const StatusBadge = ({ status }) => {
   const cfg = {
     pending:   { bg:"#fffbeb", color:"#d97706", border:"#fde68a", label:"Pending" },
@@ -96,15 +92,12 @@ const PriorityBadge = ({ priority }) => {
   );
 };
 
-// ─── Meeting Detail Modal ─────────────────────────────────────
 function MeetingDetailModal({ meeting, onClose }) {
   if (!meeting) return null;
-
   const Section = ({ title }) => (
     <p style={{ fontFamily:"'Syne',sans-serif", fontWeight:700, fontSize:11, color:"#9ca3af",
       letterSpacing:"0.08em", textTransform:"uppercase", margin:"20px 0 8px" }}>{title}</p>
   );
-
   const Row = ({ icon, label, value }) => !value ? null : (
     <div style={{ display:"flex", gap:12, padding:"10px 0", borderBottom:"1px solid #f3f4f6", alignItems:"flex-start" }}>
       <div style={{ width:32, height:32, borderRadius:9, background:"#f0f1ff",
@@ -118,29 +111,27 @@ function MeetingDetailModal({ meeting, onClose }) {
       </div>
     </div>
   );
-
   return (
     <div onClick={e => e.target===e.currentTarget && onClose()}
       style={{ position:"fixed", inset:0, background:"rgba(15,15,35,0.55)", zIndex:9999,
-        display:"flex", alignItems:"center", justifyContent:"center", padding:20 }}>
+        display:"flex", alignItems:"center", justifyContent:"center", padding:16 }}>
       <div style={{ background:"#fff", borderRadius:22, width:"100%", maxWidth:560,
-        maxHeight:"90vh", overflow:"hidden", display:"flex", flexDirection:"column",
+        maxHeight:"92vh", overflow:"hidden", display:"flex", flexDirection:"column",
         boxShadow:"0 32px 80px rgba(0,0,0,0.2)" }}>
-
-        {/* Header */}
-        <div style={{ background:"linear-gradient(135deg,#4f46e5,#6366f1)", padding:"22px 24px", flexShrink:0 }}>
+        <div style={{ background:"linear-gradient(135deg,#4f46e5,#6366f1)", padding:"20px 20px", flexShrink:0 }}>
           <div style={{ display:"flex", alignItems:"flex-start", justifyContent:"space-between", gap:12 }}>
-            <div style={{ display:"flex", alignItems:"center", gap:12 }}>
-              <div style={{ width:44, height:44, borderRadius:13, background:"rgba(255,255,255,0.15)",
+            <div style={{ display:"flex", alignItems:"center", gap:12, minWidth:0 }}>
+              <div style={{ width:40, height:40, borderRadius:13, background:"rgba(255,255,255,0.15)",
                 display:"flex", alignItems:"center", justifyContent:"center",
                 border:"1px solid rgba(255,255,255,0.25)", flexShrink:0 }}>
-                <Icon name={meetingTypeIcon(meeting.meetingType)} size={20} color="#fff" />
+                <Icon name={meetingTypeIcon(meeting.meetingType)} size={18} color="#fff" />
               </div>
-              <div>
-                <p style={{ fontFamily:"'Syne',sans-serif", fontWeight:700, color:"#fff", fontSize:16, lineHeight:1.3 }}>
+              <div style={{ minWidth:0 }}>
+                <p style={{ fontFamily:"'Syne',sans-serif", fontWeight:700, color:"#fff", fontSize:14, lineHeight:1.3,
+                  overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>
                   {meeting.title}
                 </p>
-                <p style={{ color:"rgba(255,255,255,0.7)", fontSize:12, fontFamily:"'DM Sans',sans-serif", marginTop:3 }}>
+                <p style={{ color:"rgba(255,255,255,0.7)", fontSize:11, fontFamily:"'DM Sans',sans-serif", marginTop:3 }}>
                   {MEETING_TYPE_LABELS[meeting.meetingType] || meeting.meetingType}
                 </p>
               </div>
@@ -157,23 +148,18 @@ function MeetingDetailModal({ meeting, onClose }) {
             <PriorityBadge priority={meeting.priority} />
           </div>
         </div>
-
-        {/* Body */}
-        <div style={{ overflowY:"auto", padding:"4px 24px 20px", flex:1 }}>
+        <div style={{ overflowY:"auto", padding:"4px 20px 20px", flex:1 }}>
           <Section title="Schedule" />
           <Row icon="calendar" label="Date"     value={fmtFull(meeting.date)} />
           <Row icon="clock"    label="Time"     value={meeting.time} />
           <Row icon="clock"    label="Duration" value={meeting.duration} />
-
           <Section title="Company" />
           <Row icon="building" label="Company Name"  value={meeting.vendorId?.companyName} />
           <Row icon="mail"     label="Company Email" value={meeting.vendorId?.email} />
-
           <Section title="Contact Information" />
           <Row icon="user"  label="Name"  value={meeting.contactName} />
           <Row icon="mail"  label="Email" value={meeting.contactEmail} />
           <Row icon="phone" label="Phone" value={meeting.contactPhone} />
-
           {(meeting.description || meeting.agenda) && (
             <>
               <Section title="Meeting Details" />
@@ -201,7 +187,6 @@ function MeetingDetailModal({ meeting, onClose }) {
               )}
             </>
           )}
-
           <div style={{ marginTop:20, padding:"10px 14px", background:"#f8f9ff",
             borderRadius:10, border:"1px solid #e8eaff" }}>
             <p style={{ fontSize:11, color:"#9ca3af", fontFamily:"'DM Sans',sans-serif" }}>
@@ -209,9 +194,7 @@ function MeetingDetailModal({ meeting, onClose }) {
             </p>
           </div>
         </div>
-
-        {/* Footer */}
-        <div style={{ padding:"14px 24px", borderTop:"1px solid #f3f4f6", background:"#fafafa", flexShrink:0 }}>
+        <div style={{ padding:"14px 20px", borderTop:"1px solid #f3f4f6", background:"#fafafa", flexShrink:0 }}>
           <button onClick={onClose} style={{ width:"100%", padding:"10px", borderRadius:12,
             border:"1.5px solid #e0e7ff", background:"#fff", color:"#4f46e5",
             fontFamily:"'DM Sans',sans-serif", fontWeight:600, fontSize:13, cursor:"pointer" }}>
@@ -223,7 +206,6 @@ function MeetingDetailModal({ meeting, onClose }) {
   );
 }
 
-// ─── Mini Calendar ────────────────────────────────────────────
 function MiniCalendar({ selected, onSelect }) {
   const today = new Date();
   const [vy, setVy] = useState(today.getFullYear());
@@ -253,14 +235,14 @@ function MiniCalendar({ selected, onSelect }) {
           <div key={i} style={{ display:"flex",alignItems:"center",justifyContent:"center" }}>
             {d ? (
               <button onClick={()=>!isPast(d)&&onSelect(new Date(vy,vm,d))} disabled={isPast(d)}
-                style={{ width:34,height:34,borderRadius:10,fontSize:12,fontWeight:isSel(d)?700:400,
+                style={{ width:32,height:32,borderRadius:10,fontSize:11,fontWeight:isSel(d)?700:400,
                   cursor:isPast(d)?"not-allowed":"pointer",border:"none",transition:"all 0.15s",
                   background:isSel(d)?"linear-gradient(135deg,#4f46e5,#6366f1)":isToday(d)?"#eef2ff":"transparent",
                   color:isSel(d)?"#fff":isPast(d)?"#d1d5db":isToday(d)?"#4f46e5":"#374151",
                   boxShadow:isSel(d)?"0 4px 12px rgba(79,70,229,0.3)":"none" }}>
                 {d}
               </button>
-            ) : <div style={{ width:34,height:34 }}/>}
+            ) : <div style={{ width:32,height:32 }}/>}
           </div>
         ))}
       </div>
@@ -268,28 +250,27 @@ function MiniCalendar({ selected, onSelect }) {
   );
 }
 
-// ─── Step Bar ─────────────────────────────────────────────────
 function StepBar({ current }) {
   const steps = ["Meeting Type","Date & Time","Details","Confirm"];
   return (
-    <div style={{ display:"flex",alignItems:"center",marginBottom:32 }}>
+    <div style={{ display:"flex",alignItems:"center",marginBottom:28 }}>
       {steps.map((label,i)=>{
         const idx=i+1; const done=idx<current; const active=idx===current;
         return (
           <div key={label} style={{ display:"flex",alignItems:"center",flex:i<steps.length-1?1:"none" }}>
-            <div style={{ display:"flex",flexDirection:"column",alignItems:"center",gap:6 }}>
-              <div style={{ width:32,height:32,borderRadius:10,fontSize:12,fontWeight:700,
+            <div style={{ display:"flex",flexDirection:"column",alignItems:"center",gap:4 }}>
+              <div style={{ width:30,height:30,borderRadius:10,fontSize:11,fontWeight:700,
                 display:"flex",alignItems:"center",justifyContent:"center",fontFamily:"'Syne',sans-serif",
                 background:done?"#4f46e5":active?"linear-gradient(135deg,#4f46e5,#6366f1)":"#f3f4f6",
                 color:done||active?"#fff":"#9ca3af",
                 boxShadow:active?"0 4px 12px rgba(79,70,229,0.3)":"none",transition:"all 0.3s" }}>
-                {done ? <Icon name="check" size={13} color="#fff" /> : idx}
+                {done ? <Icon name="check" size={12} color="#fff" /> : idx}
               </div>
-              <span style={{ fontSize:10,fontWeight:active?600:400,color:active?"#4f46e5":"#9ca3af",
+              <span style={{ fontSize:9,fontWeight:active?600:400,color:active?"#4f46e5":"#9ca3af",
                 fontFamily:"'DM Sans',sans-serif",whiteSpace:"nowrap" }}>{label}</span>
             </div>
             {i<steps.length-1 && (
-              <div style={{ flex:1,height:2,margin:"0 6px",marginBottom:18,borderRadius:2,
+              <div style={{ flex:1,height:2,margin:"0 4px",marginBottom:16,borderRadius:2,
                 background:done?"#4f46e5":"#e5e7eb",transition:"background 0.3s" }}/>
             )}
           </div>
@@ -299,7 +280,6 @@ function StepBar({ current }) {
   );
 }
 
-// ─── Main Component ───────────────────────────────────────────
 const Chat = () => {
   const { user } = useAuth();
   const [step,            setStep]           = useState(1);
@@ -369,42 +349,40 @@ const Chat = () => {
   };
 
   const fmt = (d) => d ? new Date(d).toLocaleDateString("en-US",{ weekday:"short",month:"short",day:"numeric",year:"numeric" }) : "";
-
   const filteredMeetings = filterStatus==="all" ? meetings : meetings.filter(m=>(m.status||"pending")===filterStatus);
 
-  // ─── Success Screen ───────────────────────────────────────
   if (submitted) return (
     <Layout>
       <style>{`@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@600;700&display=swap');`}</style>
-      <div style={{ maxWidth:520,margin:"60px auto",textAlign:"center",fontFamily:"'DM Sans',sans-serif" }}>
-        <div style={{ width:76,height:76,borderRadius:22,margin:"0 auto 20px",
+      <div style={{ maxWidth:480,margin:"40px auto",textAlign:"center",fontFamily:"'DM Sans',sans-serif",padding:"0 16px" }}>
+        <div style={{ width:72,height:72,borderRadius:22,margin:"0 auto 20px",
           background:"linear-gradient(135deg,#4f46e5,#6366f1)",
           display:"flex",alignItems:"center",justifyContent:"center",
           boxShadow:"0 16px 40px rgba(79,70,229,0.3)" }}>
-          <Icon name="check" size={32} color="#fff" />
+          <Icon name="check" size={30} color="#fff" />
         </div>
-        <h2 style={{ fontFamily:"'Syne',sans-serif",fontSize:22,fontWeight:700,color:"#1e1b4b",marginBottom:8 }}>
+        <h2 style={{ fontFamily:"'Syne',sans-serif",fontSize:20,fontWeight:700,color:"#1e1b4b",marginBottom:8 }}>
           Meeting Scheduled!
         </h2>
-        <p style={{ color:"#6b7280",fontSize:14,marginBottom:8 }}><strong>{form.title}</strong> has been confirmed.</p>
-        <div style={{ background:"#f0f1ff",borderRadius:16,padding:"16px 24px",marginBottom:24,border:"1px solid #e0e7ff" }}>
-          <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,color:"#4f46e5",fontSize:15 }}>
+        <p style={{ color:"#6b7280",fontSize:13,marginBottom:8 }}><strong>{form.title}</strong> has been confirmed.</p>
+        <div style={{ background:"#f0f1ff",borderRadius:16,padding:"14px 20px",marginBottom:20,border:"1px solid #e0e7ff" }}>
+          <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,color:"#4f46e5",fontSize:14 }}>
             {fmt(selectedDate)} · {selectedTime}
           </p>
-          <p style={{ color:"#6b7280",fontSize:13,marginTop:4 }}>{selectedVendor?.companyName} · {duration}</p>
+          <p style={{ color:"#6b7280",fontSize:12,marginTop:4 }}>{selectedVendor?.companyName} · {duration}</p>
         </div>
-        <p style={{ color:"#9ca3af",fontSize:13,marginBottom:24 }}>
+        <p style={{ color:"#9ca3af",fontSize:12,marginBottom:20 }}>
           Confirmation emails sent to you, vendor, staff, and admin.
         </p>
-        <div style={{ display:"flex",gap:12,justifyContent:"center" }}>
-          <button onClick={resetForm} style={{ padding:"10px 24px",borderRadius:12,border:"none",cursor:"pointer",
+        <div style={{ display:"flex",flexDirection:"column",gap:10 }}>
+          <button onClick={resetForm} style={{ padding:"11px 24px",borderRadius:12,border:"none",cursor:"pointer",
             background:"linear-gradient(135deg,#4f46e5,#6366f1)",color:"#fff",
             fontFamily:"'DM Sans',sans-serif",fontWeight:600,fontSize:13,
             boxShadow:"0 4px 14px rgba(79,70,229,0.25)" }}>
             Schedule Another
           </button>
           <button onClick={()=>{ setSubmitted(false); setActiveTab("meetings"); }}
-            style={{ padding:"10px 24px",borderRadius:12,border:"1.5px solid #e0e7ff",cursor:"pointer",
+            style={{ padding:"11px 24px",borderRadius:12,border:"1.5px solid #e0e7ff",cursor:"pointer",
               background:"#fff",color:"#4f46e5",fontFamily:"'DM Sans',sans-serif",fontWeight:600,fontSize:13 }}>
             View My Meetings
           </button>
@@ -418,7 +396,7 @@ const Chat = () => {
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@600;700&display=swap');
         @keyframes spin { to { transform:rotate(360deg); } }
-        .meet-input{font-family:'DM Sans',sans-serif;font-size:13px;color:#1f2937;background:#f9fafb;border:1.5px solid #e5e7eb;border-radius:12px;padding:10px 14px;width:100%;outline:none;transition:all 0.15s;}
+        .meet-input{font-family:'DM Sans',sans-serif;font-size:13px;color:#1f2937;background:#f9fafb;border:1.5px solid #e5e7eb;border-radius:12px;padding:10px 14px;width:100%;outline:none;transition:all 0.15s;box-sizing:border-box;}
         .meet-input:focus{border-color:#6366f1;background:#fff;box-shadow:0 0 0 3px rgba(99,102,241,0.1);}
         .meet-card{transition:all 0.18s;cursor:pointer;}
         .meet-card:hover{transform:translateY(-2px);}
@@ -430,28 +408,28 @@ const Chat = () => {
 
       <MeetingDetailModal meeting={detailMeeting} onClose={()=>setDetailMeeting(null)} />
 
-      {/* ─── Page Header ─── */}
-      <div style={{ display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:24,flexWrap:"wrap",gap:12 }}>
+      {/* Page Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
         <div>
-          <h1 style={{ fontFamily:"'Syne',sans-serif",fontSize:22,fontWeight:700,color:"#1e1b4b" }}>Schedule a Meeting</h1>
-          <p style={{ color:"#9ca3af",fontSize:13,marginTop:2,fontFamily:"'DM Sans',sans-serif" }}>
+          <h1 style={{ fontFamily:"'Syne',sans-serif",fontSize:20,fontWeight:700,color:"#1e1b4b" }}>Schedule a Meeting</h1>
+          <p style={{ color:"#9ca3af",fontSize:12,marginTop:2,fontFamily:"'DM Sans',sans-serif" }}>
             Book a meeting with your company's support team
           </p>
         </div>
         <div style={{ display:"flex",background:"#f3f4f6",borderRadius:12,padding:4,gap:2 }}>
           {[["schedule","Schedule","calendar"],["meetings","My Meetings","list"]].map(([tab,label,icon])=>(
             <button key={tab} onClick={()=>{ setActiveTab(tab); if(tab==="schedule") resetForm(); }}
-              style={{ padding:"7px 16px",borderRadius:9,border:"none",cursor:"pointer",
-                fontFamily:"'DM Sans',sans-serif",fontSize:12,fontWeight:600,transition:"all 0.15s",
+              style={{ padding:"7px 12px",borderRadius:9,border:"none",cursor:"pointer",
+                fontFamily:"'DM Sans',sans-serif",fontSize:11,fontWeight:600,transition:"all 0.15s",
                 background:activeTab===tab?"#fff":"transparent",
                 color:activeTab===tab?"#4f46e5":"#9ca3af",
                 boxShadow:activeTab===tab?"0 1px 4px rgba(0,0,0,0.08)":"none" }}>
-              <div style={{ display:"flex",alignItems:"center",gap:6 }}>
-                <Icon name={icon} size={13} color={activeTab===tab?"#4f46e5":"#9ca3af"} />
+              <div style={{ display:"flex",alignItems:"center",gap:5 }}>
+                <Icon name={icon} size={12} color={activeTab===tab?"#4f46e5":"#9ca3af"} />
                 {label}
                 {tab==="meetings" && meetings.length>0 && (
                   <span style={{ background:"#4f46e5",color:"#fff",borderRadius:20,
-                    fontSize:10,fontWeight:700,padding:"1px 6px",minWidth:18,textAlign:"center" }}>
+                    fontSize:9,fontWeight:700,padding:"1px 5px",minWidth:16,textAlign:"center" }}>
                     {meetings.length}
                   </span>
                 )}
@@ -461,201 +439,229 @@ const Chat = () => {
         </div>
       </div>
 
-      {/* ══ MY MEETINGS TAB ═══════════════════════════════════════ */}
+      {/* MY MEETINGS TAB */}
       {activeTab==="meetings" && (
         <div>
-          {/* Stats */}
+          {/* Stats — 2 cols mobile, 4 cols desktop */}
           {meetings.length > 0 && (
-            <div style={{ display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:12,marginBottom:20 }}>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
               {[
                 ["Total",     meetings.length,                                              "#4f46e5","#eef2ff","#e0e7ff"],
                 ["Pending",   meetings.filter(m=>(m.status||"pending")==="pending").length, "#d97706","#fffbeb","#fde68a"],
                 ["Confirmed", meetings.filter(m=>m.status==="confirmed").length,            "#16a34a","#f0fdf4","#bbf7d0"],
                 ["Completed", meetings.filter(m=>m.status==="completed").length,            "#6366f1","#f0f1ff","#c7d2fe"],
               ].map(([label,count,color,bg,border])=>(
-                <div key={label} style={{ background:bg,borderRadius:16,padding:"16px 18px",
+                <div key={label} style={{ background:bg,borderRadius:16,padding:"14px 16px",
                   border:`1.5px solid ${border}`,boxShadow:"0 2px 8px rgba(0,0,0,0.04)" }}>
-                  <p style={{ fontFamily:"'Syne',sans-serif",fontSize:26,fontWeight:700,color,lineHeight:1 }}>{count}</p>
-                  <p style={{ fontFamily:"'DM Sans',sans-serif",fontSize:12,color,fontWeight:500,marginTop:4,opacity:0.8 }}>{label}</p>
+                  <p style={{ fontFamily:"'Syne',sans-serif",fontSize:22,fontWeight:700,color,lineHeight:1 }}>{count}</p>
+                  <p style={{ fontFamily:"'DM Sans',sans-serif",fontSize:11,color,fontWeight:500,marginTop:4,opacity:0.8 }}>{label}</p>
                 </div>
               ))}
             </div>
           )}
 
-          {/* Filter + Refresh bar */}
-          <div style={{ display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:16,flexWrap:"wrap",gap:8 }}>
-            <div style={{ display:"flex",gap:6,flexWrap:"wrap" }}>
+          {/* Filter + Refresh */}
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div className="flex flex-wrap gap-1.5">
               {["all","pending","confirmed","completed","cancelled"].map(s=>(
                 <button key={s} className="filter-btn" onClick={()=>setFilterStatus(s)}
-                  style={{ padding:"6px 14px",borderRadius:9,
+                  style={{ padding:"5px 11px",borderRadius:9,
                     border:`1.5px solid ${filterStatus===s?"#6366f1":"#e5e7eb"}`,
                     background:filterStatus===s?"#f0f1ff":"#fff",
                     color:filterStatus===s?"#4f46e5":"#6b7280",
-                    fontFamily:"'DM Sans',sans-serif",fontSize:11,fontWeight:600,
+                    fontFamily:"'DM Sans',sans-serif",fontSize:10,fontWeight:600,
                     cursor:"pointer",transition:"all 0.15s",textTransform:"capitalize" }}>
-                  {s==="all"?"All Meetings":s}
+                  {s==="all"?"All":s}
                 </button>
               ))}
             </div>
             <button onClick={fetchMeetings}
-              style={{ display:"flex",alignItems:"center",gap:6,padding:"7px 14px",
+              style={{ display:"flex",alignItems:"center",gap:5,padding:"6px 12px",
                 borderRadius:9,border:"1.5px solid #e5e7eb",background:"#fff",
-                cursor:"pointer",fontFamily:"'DM Sans',sans-serif",fontSize:12,color:"#6b7280",fontWeight:500,
-                transition:"all 0.15s" }}>
-              <Icon name="refresh" size={13} color="#6b7280" />
+                cursor:"pointer",fontFamily:"'DM Sans',sans-serif",fontSize:11,color:"#6b7280",fontWeight:500 }}>
+              <Icon name="refresh" size={12} color="#6b7280" />
               Refresh
             </button>
           </div>
 
           {/* Content */}
           {loadingMeetings ? (
-            <div style={{ display:"flex",alignItems:"center",justifyContent:"center",height:220,
+            <div style={{ display:"flex",alignItems:"center",justifyContent:"center",height:180,
               background:"#fff",borderRadius:20,border:"1.5px solid #e8eaff" }}>
-              <div style={{ width:34,height:34,border:"3px solid #e0e7ff",borderTopColor:"#4f46e5",
+              <div style={{ width:32,height:32,border:"3px solid #e0e7ff",borderTopColor:"#4f46e5",
                 borderRadius:"50%",animation:"spin 0.7s linear infinite" }}/>
             </div>
           ) : filteredMeetings.length===0 ? (
-            <div style={{ textAlign:"center",padding:"80px 20px",background:"#fff",
+            <div style={{ textAlign:"center",padding:"60px 20px",background:"#fff",
               borderRadius:20,border:"1.5px solid #e8eaff" }}>
-              <div style={{ width:56,height:56,borderRadius:16,background:"#f0f1ff",
-                display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 16px" }}>
-                <Icon name="calendar" size={24} color="#a5b4fc" />
+              <div style={{ width:48,height:48,borderRadius:14,background:"#f0f1ff",
+                display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px" }}>
+                <Icon name="calendar" size={22} color="#a5b4fc" />
               </div>
-              <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,color:"#1e1b4b",fontSize:15 }}>
+              <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,color:"#1e1b4b",fontSize:14 }}>
                 {filterStatus==="all" ? "No meetings yet" : `No ${filterStatus} meetings`}
               </p>
-              <p style={{ color:"#9ca3af",fontSize:13,marginTop:6 }}>
+              <p style={{ color:"#9ca3af",fontSize:12,marginTop:6 }}>
                 {filterStatus==="all" ? "Schedule your first meeting to get started" : "Try a different filter"}
               </p>
               {filterStatus==="all" && (
                 <button onClick={()=>setActiveTab("schedule")}
-                  style={{ marginTop:20,padding:"10px 24px",borderRadius:12,border:"none",
+                  style={{ marginTop:16,padding:"9px 22px",borderRadius:12,border:"none",
                     background:"linear-gradient(135deg,#4f46e5,#6366f1)",color:"#fff",
-                    fontFamily:"'DM Sans',sans-serif",fontWeight:600,fontSize:13,cursor:"pointer",
-                    boxShadow:"0 4px 12px rgba(79,70,229,0.25)" }}>
+                    fontFamily:"'DM Sans',sans-serif",fontWeight:600,fontSize:12,cursor:"pointer" }}>
                   Schedule a Meeting
                 </button>
               )}
             </div>
           ) : (
-            <div style={{ background:"#fff",borderRadius:20,border:"1.5px solid #e8eaff",
-              overflow:"hidden",boxShadow:"0 2px 16px rgba(79,70,229,0.07)" }}>
-              {/* Table head */}
-              <div style={{ display:"grid",gridTemplateColumns:"2fr 1.4fr 1.1fr 1fr 1fr 36px",
-                padding:"11px 20px",background:"#f8f9ff",borderBottom:"1.5px solid #e8eaff" }}>
-                {["Meeting","Company","Date & Time","Type","Status",""].map((h,i)=>(
-                  <span key={i} style={{ fontSize:11,fontWeight:700,color:"#9ca3af",
-                    fontFamily:"'DM Sans',sans-serif",textTransform:"uppercase",letterSpacing:"0.05em" }}>{h}</span>
+            <>
+              {/* Desktop table — hidden on mobile */}
+              <div className="hidden sm:block" style={{ background:"#fff",borderRadius:20,border:"1.5px solid #e8eaff",
+                overflow:"hidden",boxShadow:"0 2px 16px rgba(79,70,229,0.07)" }}>
+                <div style={{ display:"grid",gridTemplateColumns:"2fr 1.4fr 1.1fr 1fr 1fr 36px",
+                  padding:"10px 20px",background:"#f8f9ff",borderBottom:"1.5px solid #e8eaff" }}>
+                  {["Meeting","Company","Date & Time","Type","Status",""].map((h,i)=>(
+                    <span key={i} style={{ fontSize:10,fontWeight:700,color:"#9ca3af",
+                      fontFamily:"'DM Sans',sans-serif",textTransform:"uppercase",letterSpacing:"0.05em" }}>{h}</span>
+                  ))}
+                </div>
+                {filteredMeetings.map((m,i)=>(
+                  <div key={m._id||i} className="mtg-row" onClick={()=>setDetailMeeting(m)}
+                    style={{ display:"grid",gridTemplateColumns:"2fr 1.4fr 1.1fr 1fr 1fr 36px",
+                      padding:"13px 20px",borderBottom:i<filteredMeetings.length-1?"1px solid #f3f4f6":"none",
+                      alignItems:"center",background:"#fff" }}>
+                    <div style={{ display:"flex",alignItems:"center",gap:10,minWidth:0 }}>
+                      <div style={{ width:36,height:36,borderRadius:10,background:"#f0f1ff",
+                        display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0 }}>
+                        <Icon name={meetingTypeIcon(m.meetingType)} size={16} color="#6366f1" />
+                      </div>
+                      <div style={{ minWidth:0 }}>
+                        <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:12,color:"#1e1b4b",
+                          whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",marginBottom:3 }}>{m.title}</p>
+                        <PriorityBadge priority={m.priority} />
+                      </div>
+                    </div>
+                    <div style={{ display:"flex",alignItems:"center",gap:8,minWidth:0 }}>
+                      <div style={{ width:28,height:28,borderRadius:8,background:"linear-gradient(135deg,#4f46e5,#818cf8)",
+                        display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0 }}>
+                        <span style={{ color:"#fff",fontSize:11,fontWeight:700,fontFamily:"'Syne',sans-serif" }}>
+                          {m.vendorId?.companyName?.charAt(0)?.toUpperCase()}
+                        </span>
+                      </div>
+                      <span style={{ fontSize:11,color:"#374151",fontFamily:"'DM Sans',sans-serif",fontWeight:500,
+                        whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis" }}>
+                        {m.vendorId?.companyName || "—"}
+                      </span>
+                    </div>
+                    <div>
+                      <p style={{ fontSize:11,color:"#374151",fontFamily:"'DM Sans',sans-serif",fontWeight:500 }}>
+                        {fmtDate(m.date)}
+                      </p>
+                      <div style={{ display:"flex",alignItems:"center",gap:4,marginTop:3 }}>
+                        <Icon name="clock" size={10} color="#9ca3af" />
+                        <p style={{ fontSize:10,color:"#9ca3af",fontFamily:"'DM Sans',sans-serif" }}>
+                          {m.time} · {m.duration}
+                        </p>
+                      </div>
+                    </div>
+                    <span style={{ fontSize:10,color:"#6366f1",fontWeight:600,fontFamily:"'DM Sans',sans-serif" }}>
+                      {MEETING_TYPE_LABELS[m.meetingType] || m.meetingType}
+                    </span>
+                    <StatusBadge status={m.status} />
+                    <div style={{ display:"flex",alignItems:"center",justifyContent:"center" }}>
+                      <Icon name="chevronR" size={13} color="#c7d2fe" />
+                    </div>
+                  </div>
                 ))}
               </div>
 
-              {/* Rows */}
-              {filteredMeetings.map((m,i)=>(
-                <div key={m._id||i} className="mtg-row"
-                  onClick={()=>setDetailMeeting(m)}
-                  style={{ display:"grid",gridTemplateColumns:"2fr 1.4fr 1.1fr 1fr 1fr 36px",
-                    padding:"14px 20px",borderBottom:i<filteredMeetings.length-1?"1px solid #f3f4f6":"none",
-                    alignItems:"center",background:"#fff" }}>
-
-                  {/* Title */}
-                  <div style={{ display:"flex",alignItems:"center",gap:11,minWidth:0 }}>
-                    <div style={{ width:38,height:38,borderRadius:11,background:"#f0f1ff",
-                      display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0 }}>
-                      <Icon name={meetingTypeIcon(m.meetingType)} size={17} color="#6366f1" />
+              {/* Mobile cards — shown only on mobile */}
+              <div className="sm:hidden space-y-3">
+                {filteredMeetings.map((m,i)=>(
+                  <div key={m._id||i} onClick={()=>setDetailMeeting(m)}
+                    style={{ background:"#fff",borderRadius:16,border:"1.5px solid #e8eaff",
+                      padding:"14px 16px",boxShadow:"0 2px 8px rgba(79,70,229,0.06)",cursor:"pointer" }}>
+                    <div style={{ display:"flex",alignItems:"flex-start",justifyContent:"space-between",gap:10,marginBottom:10 }}>
+                      <div style={{ display:"flex",alignItems:"center",gap:10,minWidth:0 }}>
+                        <div style={{ width:36,height:36,borderRadius:10,background:"#f0f1ff",
+                          display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0 }}>
+                          <Icon name={meetingTypeIcon(m.meetingType)} size={16} color="#6366f1" />
+                        </div>
+                        <div style={{ minWidth:0 }}>
+                          <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:13,color:"#1e1b4b",
+                            overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",marginBottom:3 }}>{m.title}</p>
+                          <PriorityBadge priority={m.priority} />
+                        </div>
+                      </div>
+                      <StatusBadge status={m.status} />
                     </div>
-                    <div style={{ minWidth:0 }}>
-                      <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:13,color:"#1e1b4b",
-                        whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",marginBottom:3 }}>{m.title}</p>
-                      <PriorityBadge priority={m.priority} />
-                    </div>
-                  </div>
-
-                  {/* Company */}
-                  <div style={{ display:"flex",alignItems:"center",gap:9,minWidth:0 }}>
-                    <div style={{ width:30,height:30,borderRadius:9,
-                      background:"linear-gradient(135deg,#4f46e5,#818cf8)",
-                      display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0 }}>
-                      <span style={{ color:"#fff",fontSize:12,fontWeight:700,fontFamily:"'Syne',sans-serif" }}>
-                        {m.vendorId?.companyName?.charAt(0)?.toUpperCase()}
-                      </span>
-                    </div>
-                    <span style={{ fontSize:12,color:"#374151",fontFamily:"'DM Sans',sans-serif",
-                      fontWeight:500,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis" }}>
-                      {m.vendorId?.companyName || "—"}
-                    </span>
-                  </div>
-
-                  {/* Date & time */}
-                  <div>
-                    <p style={{ fontSize:12,color:"#374151",fontFamily:"'DM Sans',sans-serif",fontWeight:500 }}>
-                      {fmtDate(m.date)}
-                    </p>
-                    <div style={{ display:"flex",alignItems:"center",gap:4,marginTop:3 }}>
-                      <Icon name="clock" size={10} color="#9ca3af" />
-                      <p style={{ fontSize:11,color:"#9ca3af",fontFamily:"'DM Sans',sans-serif" }}>
-                        {m.time} · {m.duration}
-                      </p>
+                    <div style={{ display:"flex",flexWrap:"wrap",gap:12 }}>
+                      <div style={{ display:"flex",alignItems:"center",gap:5 }}>
+                        <div style={{ width:22,height:22,borderRadius:6,background:"linear-gradient(135deg,#4f46e5,#818cf8)",
+                          display:"flex",alignItems:"center",justifyContent:"center" }}>
+                          <span style={{ color:"#fff",fontSize:9,fontWeight:700 }}>
+                            {m.vendorId?.companyName?.charAt(0)?.toUpperCase()}
+                          </span>
+                        </div>
+                        <span style={{ fontSize:12,color:"#374151",fontFamily:"'DM Sans',sans-serif",fontWeight:500 }}>
+                          {m.vendorId?.companyName || "—"}
+                        </span>
+                      </div>
+                      <div style={{ display:"flex",alignItems:"center",gap:4 }}>
+                        <Icon name="clock" size={11} color="#9ca3af" />
+                        <span style={{ fontSize:11,color:"#9ca3af",fontFamily:"'DM Sans',sans-serif" }}>
+                          {fmtDate(m.date)} · {m.time}
+                        </span>
+                      </div>
                     </div>
                   </div>
-
-                  {/* Type */}
-                  <span style={{ fontSize:11,color:"#6366f1",fontWeight:600,
-                    fontFamily:"'DM Sans',sans-serif" }}>
-                    {MEETING_TYPE_LABELS[m.meetingType] || m.meetingType}
-                  </span>
-
-                  {/* Status */}
-                  <StatusBadge status={m.status} />
-
-                  {/* Arrow */}
-                  <div style={{ display:"flex",alignItems:"center",justifyContent:"center" }}>
-                    <Icon name="chevronR" size={14} color="#c7d2fe" />
-                  </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            </>
           )}
         </div>
       )}
 
-      {/* ══ SCHEDULE TAB ══════════════════════════════════════════ */}
+      {/* SCHEDULE TAB */}
       {activeTab==="schedule" && (
-        <div style={{ maxWidth:860 }}>
+        <div>
           <StepBar current={step} />
 
-          {/* Step 1 */}
+          {/* Step 1 — single col mobile, 2 cols desktop */}
           {step===1 && (
-            <div style={{ display:"grid",gridTemplateColumns:"1fr 1fr",gap:24 }}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:12,color:"#6b7280",marginBottom:12,letterSpacing:"0.06em",textTransform:"uppercase" }}>
+                <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:11,color:"#6b7280",marginBottom:10,letterSpacing:"0.06em",textTransform:"uppercase" }}>
                   Select Company
                 </p>
-                <div style={{ display:"flex",flexDirection:"column",gap:10 }}>
+                <div style={{ display:"flex",flexDirection:"column",gap:8 }}>
                   {vendors.length===0 ? (
-                    <div style={{ padding:24,textAlign:"center",color:"#9ca3af",fontSize:13,fontFamily:"'DM Sans',sans-serif",background:"#f8f9ff",borderRadius:14,border:"1.5px dashed #e0e7ff" }}>
+                    <div style={{ padding:20,textAlign:"center",color:"#9ca3af",fontSize:12,fontFamily:"'DM Sans',sans-serif",background:"#f8f9ff",borderRadius:14,border:"1.5px dashed #e0e7ff" }}>
                       No approved companies found
                     </div>
                   ) : vendors.map(v=>(
                     <div key={v._id} className="meet-card" onClick={()=>setSelectedVendor(v)}
-                      style={{ padding:"14px 16px",borderRadius:14,
+                      style={{ padding:"12px 14px",borderRadius:14,
                         border:`2px solid ${selectedVendor?._id===v._id?"#6366f1":"#e8eaff"}`,
                         background:selectedVendor?._id===v._id?"#f0f1ff":"#fff",
                         boxShadow:selectedVendor?._id===v._id?"0 4px 16px rgba(99,102,241,0.15)":"0 1px 4px rgba(0,0,0,0.04)" }}>
-                      <div style={{ display:"flex",alignItems:"center",gap:12 }}>
-                        <div style={{ width:40,height:40,borderRadius:12,flexShrink:0,
+                      <div style={{ display:"flex",alignItems:"center",gap:10 }}>
+                        <div style={{ width:38,height:38,borderRadius:11,flexShrink:0,
                           background:"linear-gradient(135deg,#4f46e5,#818cf8)",
                           display:"flex",alignItems:"center",justifyContent:"center",
-                          fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:16,color:"#fff" }}>
+                          fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:15,color:"#fff" }}>
                           {v.companyName?.charAt(0)?.toUpperCase()}
                         </div>
                         <div style={{ flex:1,minWidth:0 }}>
-                          <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:13,color:"#1e1b4b" }}>{v.companyName}</p>
-                          <p style={{ fontSize:11,color:"#9ca3af",fontFamily:"'DM Sans',sans-serif",marginTop:2 }}>{v.email}</p>
+                          <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:13,color:"#1e1b4b",
+                            overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap" }}>{v.companyName}</p>
+                          <p style={{ fontSize:11,color:"#9ca3af",fontFamily:"'DM Sans',sans-serif",marginTop:1,
+                            overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap" }}>{v.email}</p>
                         </div>
                         {selectedVendor?._id===v._id && (
-                          <div style={{ width:22,height:22,borderRadius:"50%",background:"#4f46e5",
+                          <div style={{ width:20,height:20,borderRadius:"50%",background:"#4f46e5",
                             display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0 }}>
-                            <Icon name="check" size={11} color="#fff" />
+                            <Icon name="check" size={10} color="#fff" />
                           </div>
                         )}
                       </div>
@@ -665,29 +671,29 @@ const Chat = () => {
               </div>
 
               <div>
-                <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:12,color:"#6b7280",marginBottom:12,letterSpacing:"0.06em",textTransform:"uppercase" }}>
+                <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:11,color:"#6b7280",marginBottom:10,letterSpacing:"0.06em",textTransform:"uppercase" }}>
                   Meeting Type
                 </p>
-                <div style={{ display:"flex",flexDirection:"column",gap:10 }}>
+                <div style={{ display:"flex",flexDirection:"column",gap:8 }}>
                   {MEETING_TYPES.map(t=>(
                     <div key={t.id} className="meet-card" onClick={()=>setMeetingType(t.id)}
-                      style={{ padding:"14px 16px",borderRadius:14,
+                      style={{ padding:"12px 14px",borderRadius:14,
                         border:`2px solid ${meetingType===t.id?"#6366f1":"#e8eaff"}`,
                         background:meetingType===t.id?"#f0f1ff":"#fff",
                         boxShadow:meetingType===t.id?"0 4px 16px rgba(99,102,241,0.15)":"0 1px 4px rgba(0,0,0,0.04)" }}>
-                      <div style={{ display:"flex",alignItems:"center",gap:12 }}>
-                        <div style={{ width:36,height:36,borderRadius:10,background:meetingType===t.id?"#e0e7ff":"#f3f4f6",
+                      <div style={{ display:"flex",alignItems:"center",gap:10 }}>
+                        <div style={{ width:34,height:34,borderRadius:10,background:meetingType===t.id?"#e0e7ff":"#f3f4f6",
                           display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0 }}>
-                          <Icon name={meetingTypeIcon(t.id)} size={17} color={meetingType===t.id?"#4f46e5":"#9ca3af"} />
+                          <Icon name={meetingTypeIcon(t.id)} size={16} color={meetingType===t.id?"#4f46e5":"#9ca3af"} />
                         </div>
                         <div style={{ flex:1 }}>
-                          <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:13,color:"#1e1b4b" }}>{t.label}</p>
-                          <p style={{ fontSize:11,color:"#9ca3af",fontFamily:"'DM Sans',sans-serif" }}>{t.desc}</p>
+                          <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:12,color:"#1e1b4b" }}>{t.label}</p>
+                          <p style={{ fontSize:10,color:"#9ca3af",fontFamily:"'DM Sans',sans-serif" }}>{t.desc}</p>
                         </div>
                         {meetingType===t.id && (
-                          <div style={{ width:22,height:22,borderRadius:"50%",background:"#4f46e5",
+                          <div style={{ width:20,height:20,borderRadius:"50%",background:"#4f46e5",
                             display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0 }}>
-                            <Icon name="check" size={11} color="#fff" />
+                            <Icon name="check" size={10} color="#fff" />
                           </div>
                         )}
                       </div>
@@ -698,26 +704,26 @@ const Chat = () => {
             </div>
           )}
 
-          {/* Step 2 */}
+          {/* Step 2 — single col mobile, 2 cols desktop */}
           {step===2 && (
-            <div style={{ display:"grid",gridTemplateColumns:"1fr 1fr",gap:24 }}>
-              <div style={{ background:"#fff",border:"1.5px solid #e8eaff",borderRadius:20,padding:24,boxShadow:"0 2px 12px rgba(79,70,229,0.06)" }}>
-                <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:12,color:"#6b7280",marginBottom:16,letterSpacing:"0.06em",textTransform:"uppercase" }}>Select Date</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div style={{ background:"#fff",border:"1.5px solid #e8eaff",borderRadius:20,padding:20,boxShadow:"0 2px 12px rgba(79,70,229,0.06)" }}>
+                <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:11,color:"#6b7280",marginBottom:14,letterSpacing:"0.06em",textTransform:"uppercase" }}>Select Date</p>
                 <MiniCalendar selected={selectedDate} onSelect={setSelectedDate} />
                 {selectedDate && (
-                  <div style={{ marginTop:16,padding:"10px 14px",background:"#f0f1ff",borderRadius:10,border:"1px solid #e0e7ff" }}>
+                  <div style={{ marginTop:14,padding:"9px 13px",background:"#f0f1ff",borderRadius:10,border:"1px solid #e0e7ff" }}>
                     <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:12,color:"#4f46e5" }}>{fmt(selectedDate)}</p>
                   </div>
                 )}
               </div>
 
-              <div style={{ display:"flex",flexDirection:"column",gap:20 }}>
-                <div style={{ background:"#fff",border:"1.5px solid #e8eaff",borderRadius:20,padding:20,boxShadow:"0 2px 12px rgba(79,70,229,0.06)" }}>
-                  <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:12,color:"#6b7280",marginBottom:12,letterSpacing:"0.06em",textTransform:"uppercase" }}>Select Time</p>
-                  <div style={{ display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8 }}>
+              <div style={{ display:"flex",flexDirection:"column",gap:16 }}>
+                <div style={{ background:"#fff",border:"1.5px solid #e8eaff",borderRadius:20,padding:18,boxShadow:"0 2px 12px rgba(79,70,229,0.06)" }}>
+                  <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:11,color:"#6b7280",marginBottom:10,letterSpacing:"0.06em",textTransform:"uppercase" }}>Select Time</p>
+                  <div style={{ display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:6 }}>
                     {TIME_SLOTS.map(t=>(
                       <button key={t} className="slot-btn" onClick={()=>setSelectedTime(t)}
-                        style={{ padding:"7px 4px",borderRadius:10,fontSize:11,fontWeight:600,
+                        style={{ padding:"7px 2px",borderRadius:10,fontSize:10,fontWeight:600,
                           border:`1.5px solid ${selectedTime===t?"#6366f1":"#e8eaff"}`,
                           background:selectedTime===t?"linear-gradient(135deg,#4f46e5,#6366f1)":"#f9fafb",
                           color:selectedTime===t?"#fff":"#374151",cursor:"pointer",
@@ -730,12 +736,12 @@ const Chat = () => {
                   </div>
                 </div>
 
-                <div style={{ background:"#fff",border:"1.5px solid #e8eaff",borderRadius:20,padding:20,boxShadow:"0 2px 12px rgba(79,70,229,0.06)" }}>
-                  <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:12,color:"#6b7280",marginBottom:12,letterSpacing:"0.06em",textTransform:"uppercase" }}>Duration</p>
-                  <div style={{ display:"flex",flexWrap:"wrap",gap:8 }}>
+                <div style={{ background:"#fff",border:"1.5px solid #e8eaff",borderRadius:20,padding:18,boxShadow:"0 2px 12px rgba(79,70,229,0.06)" }}>
+                  <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:11,color:"#6b7280",marginBottom:10,letterSpacing:"0.06em",textTransform:"uppercase" }}>Duration</p>
+                  <div style={{ display:"flex",flexWrap:"wrap",gap:7 }}>
                     {DURATIONS.map(d=>(
                       <button key={d} onClick={()=>setDuration(d)}
-                        style={{ padding:"7px 14px",borderRadius:10,fontSize:12,fontWeight:600,
+                        style={{ padding:"6px 12px",borderRadius:10,fontSize:11,fontWeight:600,
                           border:`1.5px solid ${duration===d?"#6366f1":"#e8eaff"}`,
                           background:duration===d?"#f0f1ff":"#f9fafb",
                           color:duration===d?"#4f46e5":"#6b7280",
@@ -749,20 +755,20 @@ const Chat = () => {
             </div>
           )}
 
-          {/* Step 3 */}
+          {/* Step 3 — single col mobile, 2 cols desktop */}
           {step===3 && (
-            <div style={{ display:"grid",gridTemplateColumns:"1fr 1fr",gap:24 }}>
-              <div style={{ display:"flex",flexDirection:"column",gap:16 }}>
-                <div style={{ background:"#fff",border:"1.5px solid #e8eaff",borderRadius:20,padding:24,boxShadow:"0 2px 12px rgba(79,70,229,0.06)" }}>
-                  <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:12,color:"#6b7280",marginBottom:16,letterSpacing:"0.06em",textTransform:"uppercase" }}>Meeting Details</p>
-                  <div style={{ display:"flex",flexDirection:"column",gap:14 }}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div style={{ display:"flex",flexDirection:"column",gap:14 }}>
+                <div style={{ background:"#fff",border:"1.5px solid #e8eaff",borderRadius:20,padding:20,boxShadow:"0 2px 12px rgba(79,70,229,0.06)" }}>
+                  <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:11,color:"#6b7280",marginBottom:14,letterSpacing:"0.06em",textTransform:"uppercase" }}>Meeting Details</p>
+                  <div style={{ display:"flex",flexDirection:"column",gap:12 }}>
                     {[
-                      { key:"title",    label:"Meeting Title *", placeholder:"e.g. Product Support Session", type:"input" },
-                      { key:"description", label:"Description", placeholder:"Brief description...", type:"textarea" },
-                      { key:"agenda",   label:"Agenda / Topics", placeholder:"List main topics...", type:"textarea" },
+                      { key:"title",       label:"Meeting Title *", placeholder:"e.g. Product Support Session", type:"input" },
+                      { key:"description", label:"Description",     placeholder:"Brief description...",         type:"textarea" },
+                      { key:"agenda",      label:"Agenda / Topics", placeholder:"List main topics...",          type:"textarea" },
                     ].map(f=>(
                       <div key={f.key}>
-                        <label style={{ fontSize:11,fontWeight:600,color:"#6b7280",fontFamily:"'DM Sans',sans-serif",display:"block",marginBottom:6,textTransform:"uppercase",letterSpacing:"0.04em" }}>
+                        <label style={{ fontSize:10,fontWeight:600,color:"#6b7280",fontFamily:"'DM Sans',sans-serif",display:"block",marginBottom:5,textTransform:"uppercase",letterSpacing:"0.04em" }}>
                           {f.label}
                         </label>
                         {f.type==="input"
@@ -772,11 +778,11 @@ const Chat = () => {
                       </div>
                     ))}
                     <div>
-                      <label style={{ fontSize:11,fontWeight:600,color:"#6b7280",fontFamily:"'DM Sans',sans-serif",display:"block",marginBottom:6,textTransform:"uppercase",letterSpacing:"0.04em" }}>Priority</label>
-                      <div style={{ display:"flex",gap:8 }}>
+                      <label style={{ fontSize:10,fontWeight:600,color:"#6b7280",fontFamily:"'DM Sans',sans-serif",display:"block",marginBottom:5,textTransform:"uppercase",letterSpacing:"0.04em" }}>Priority</label>
+                      <div style={{ display:"flex",gap:7 }}>
                         {["low","medium","high"].map(p=>(
                           <button key={p} onClick={()=>setForm({...form,priority:p})}
-                            style={{ flex:1,padding:"8px 0",borderRadius:10,fontSize:12,fontWeight:600,
+                            style={{ flex:1,padding:"8px 0",borderRadius:10,fontSize:11,fontWeight:600,
                               border:`1.5px solid ${form.priority===p?p==="high"?"#ef4444":p==="medium"?"#f59e0b":"#10b981":"#e5e7eb"}`,
                               background:form.priority===p?p==="high"?"#fef2f2":p==="medium"?"#fffbeb":"#f0fdf4":"#f9fafb",
                               color:form.priority===p?p==="high"?"#dc2626":p==="medium"?"#d97706":"#16a34a":"#9ca3af",
@@ -790,35 +796,35 @@ const Chat = () => {
                 </div>
               </div>
 
-              <div style={{ display:"flex",flexDirection:"column",gap:16 }}>
-                <div style={{ background:"#fff",border:"1.5px solid #e8eaff",borderRadius:20,padding:24,boxShadow:"0 2px 12px rgba(79,70,229,0.06)" }}>
-                  <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:12,color:"#6b7280",marginBottom:16,letterSpacing:"0.06em",textTransform:"uppercase" }}>Contact Information</p>
-                  <div style={{ display:"flex",flexDirection:"column",gap:14 }}>
+              <div style={{ display:"flex",flexDirection:"column",gap:14 }}>
+                <div style={{ background:"#fff",border:"1.5px solid #e8eaff",borderRadius:20,padding:20,boxShadow:"0 2px 12px rgba(79,70,229,0.06)" }}>
+                  <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:11,color:"#6b7280",marginBottom:14,letterSpacing:"0.06em",textTransform:"uppercase" }}>Contact Information</p>
+                  <div style={{ display:"flex",flexDirection:"column",gap:12 }}>
                     {[
-                      { key:"name",  label:"Full Name *",     placeholder:"Your full name",    type:"text" },
-                      { key:"email", label:"Email Address *", placeholder:"your@email.com",    type:"email" },
-                      { key:"phone", label:"Phone Number",    placeholder:"+92 300 0000000",   type:"tel" },
+                      { key:"name",  label:"Full Name *",     placeholder:"Your full name",  type:"text" },
+                      { key:"email", label:"Email Address *", placeholder:"your@email.com",  type:"email" },
+                      { key:"phone", label:"Phone Number",    placeholder:"+92 300 0000000", type:"tel" },
                     ].map(f=>(
                       <div key={f.key}>
-                        <label style={{ fontSize:11,fontWeight:600,color:"#6b7280",fontFamily:"'DM Sans',sans-serif",display:"block",marginBottom:6,textTransform:"uppercase",letterSpacing:"0.04em" }}>{f.label}</label>
+                        <label style={{ fontSize:10,fontWeight:600,color:"#6b7280",fontFamily:"'DM Sans',sans-serif",display:"block",marginBottom:5,textTransform:"uppercase",letterSpacing:"0.04em" }}>{f.label}</label>
                         <input className="meet-input" type={f.type} placeholder={f.placeholder} value={form[f.key]} onChange={e=>setForm({...form,[f.key]:e.target.value})} />
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div style={{ background:"#fff",border:"1.5px solid #e8eaff",borderRadius:20,padding:24,boxShadow:"0 2px 12px rgba(79,70,229,0.06)" }}>
-                  <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:12,color:"#6b7280",marginBottom:4,letterSpacing:"0.06em",textTransform:"uppercase" }}>Email Notifications</p>
-                  <p style={{ fontSize:11,color:"#9ca3af",fontFamily:"'DM Sans',sans-serif",marginBottom:14 }}>Who receives the confirmation email?</p>
+                <div style={{ background:"#fff",border:"1.5px solid #e8eaff",borderRadius:20,padding:20,boxShadow:"0 2px 12px rgba(79,70,229,0.06)" }}>
+                  <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:11,color:"#6b7280",marginBottom:4,letterSpacing:"0.06em",textTransform:"uppercase" }}>Email Notifications</p>
+                  <p style={{ fontSize:11,color:"#9ca3af",fontFamily:"'DM Sans',sans-serif",marginBottom:12 }}>Who receives the confirmation email?</p>
                   {[
                     ["notifyVendor","Vendor / Company","Company admin"],
                     ["notifyStaff", "All Staff Members","All staff in this company"],
                     ["notifyAdmin", "Super Admin","Platform administrator"],
                   ].map(([key,label,sub])=>(
-                    <div key={key} style={{ display:"flex",alignItems:"center",justifyContent:"space-between",padding:"10px 0",borderBottom:"1px solid #f3f4f6" }}>
+                    <div key={key} style={{ display:"flex",alignItems:"center",justifyContent:"space-between",padding:"9px 0",borderBottom:"1px solid #f3f4f6" }}>
                       <div>
-                        <p style={{ fontFamily:"'DM Sans',sans-serif",fontSize:13,fontWeight:600,color:"#374151" }}>{label}</p>
-                        <p style={{ fontSize:11,color:"#9ca3af",fontFamily:"'DM Sans',sans-serif" }}>{sub}</p>
+                        <p style={{ fontFamily:"'DM Sans',sans-serif",fontSize:12,fontWeight:600,color:"#374151" }}>{label}</p>
+                        <p style={{ fontSize:10,color:"#9ca3af",fontFamily:"'DM Sans',sans-serif" }}>{sub}</p>
                       </div>
                       <button onClick={()=>setForm(f=>({...f,[key]:!f[key]}))}
                         style={{ width:44,height:24,borderRadius:12,border:"none",cursor:"pointer",
@@ -835,11 +841,11 @@ const Chat = () => {
             </div>
           )}
 
-          {/* Step 4 */}
+          {/* Step 4 — single col mobile, 2 cols desktop */}
           {step===4 && (
-            <div style={{ display:"grid",gridTemplateColumns:"1fr 1fr",gap:24 }}>
-              <div style={{ background:"#fff",border:"1.5px solid #e8eaff",borderRadius:20,padding:28,boxShadow:"0 2px 12px rgba(79,70,229,0.06)" }}>
-                <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:12,color:"#6b7280",marginBottom:20,letterSpacing:"0.06em",textTransform:"uppercase" }}>Booking Summary</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div style={{ background:"#fff",border:"1.5px solid #e8eaff",borderRadius:20,padding:22,boxShadow:"0 2px 12px rgba(79,70,229,0.06)" }}>
+                <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:11,color:"#6b7280",marginBottom:16,letterSpacing:"0.06em",textTransform:"uppercase" }}>Booking Summary</p>
                 {[
                   ["Company",  selectedVendor?.companyName],
                   ["Type",     MEETING_TYPE_LABELS[meetingType]],
@@ -852,16 +858,16 @@ const Chat = () => {
                   ["Email",    form.email],
                   form.phone?["Phone", form.phone]:null,
                 ].filter(Boolean).map(([k,v])=>(
-                  <div key={k} style={{ display:"flex",justifyContent:"space-between",alignItems:"flex-start",padding:"9px 0",borderBottom:"1px solid #f3f4f6" }}>
-                    <span style={{ fontSize:12,color:"#9ca3af",fontFamily:"'DM Sans',sans-serif",flexShrink:0 }}>{k}</span>
-                    <span style={{ fontSize:12,fontWeight:600,color:"#1f2937",fontFamily:"'DM Sans',sans-serif",textAlign:"right",maxWidth:"60%",textTransform:"capitalize" }}>{v}</span>
+                  <div key={k} style={{ display:"flex",justifyContent:"space-between",alignItems:"flex-start",padding:"8px 0",borderBottom:"1px solid #f3f4f6" }}>
+                    <span style={{ fontSize:11,color:"#9ca3af",fontFamily:"'DM Sans',sans-serif",flexShrink:0 }}>{k}</span>
+                    <span style={{ fontSize:11,fontWeight:600,color:"#1f2937",fontFamily:"'DM Sans',sans-serif",textAlign:"right",maxWidth:"60%",textTransform:"capitalize" }}>{v}</span>
                   </div>
                 ))}
               </div>
 
-              <div style={{ display:"flex",flexDirection:"column",gap:16 }}>
-                <div style={{ background:"#f0f1ff",border:"1.5px solid #e0e7ff",borderRadius:20,padding:20 }}>
-                  <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:11,color:"#4f46e5",marginBottom:12,letterSpacing:"0.06em",textTransform:"uppercase" }}>
+              <div style={{ display:"flex",flexDirection:"column",gap:14 }}>
+                <div style={{ background:"#f0f1ff",border:"1.5px solid #e0e7ff",borderRadius:20,padding:18 }}>
+                  <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:10,color:"#4f46e5",marginBottom:10,letterSpacing:"0.06em",textTransform:"uppercase" }}>
                     Confirmation emails will be sent to
                   </p>
                   {[
@@ -870,24 +876,24 @@ const Chat = () => {
                     [form.notifyAdmin, "Super Admin"],
                     [true,             "You (the customer)"],
                   ].map(([on,label],i)=>(
-                    <div key={i} style={{ display:"flex",alignItems:"center",gap:8,padding:"5px 0" }}>
-                      <div style={{ width:18,height:18,borderRadius:6,background:on?"#4f46e5":"#e5e7eb",
+                    <div key={i} style={{ display:"flex",alignItems:"center",gap:7,padding:"4px 0" }}>
+                      <div style={{ width:16,height:16,borderRadius:5,background:on?"#4f46e5":"#e5e7eb",
                         display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0 }}>
-                        {on && <Icon name="check" size={10} color="#fff" />}
+                        {on && <Icon name="check" size={9} color="#fff" />}
                       </div>
-                      <span style={{ fontSize:12,color:on?"#374151":"#9ca3af",fontFamily:"'DM Sans',sans-serif",fontWeight:on?500:400 }}>{label}</span>
+                      <span style={{ fontSize:11,color:on?"#374151":"#9ca3af",fontFamily:"'DM Sans',sans-serif",fontWeight:on?500:400 }}>{label}</span>
                     </div>
                   ))}
                 </div>
                 {form.description && (
-                  <div style={{ background:"#fff",border:"1.5px solid #e8eaff",borderRadius:20,padding:20,boxShadow:"0 2px 8px rgba(79,70,229,0.06)" }}>
-                    <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:11,color:"#6b7280",marginBottom:8,letterSpacing:"0.06em",textTransform:"uppercase" }}>Description</p>
+                  <div style={{ background:"#fff",border:"1.5px solid #e8eaff",borderRadius:18,padding:16 }}>
+                    <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:10,color:"#6b7280",marginBottom:6,letterSpacing:"0.06em",textTransform:"uppercase" }}>Description</p>
                     <p style={{ fontSize:12,color:"#6b7280",fontFamily:"'DM Sans',sans-serif",lineHeight:1.7 }}>{form.description}</p>
                   </div>
                 )}
                 {form.agenda && (
-                  <div style={{ background:"#fff",border:"1.5px solid #e8eaff",borderRadius:20,padding:20,boxShadow:"0 2px 8px rgba(79,70,229,0.06)" }}>
-                    <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:11,color:"#6b7280",marginBottom:8,letterSpacing:"0.06em",textTransform:"uppercase" }}>Agenda</p>
+                  <div style={{ background:"#fff",border:"1.5px solid #e8eaff",borderRadius:18,padding:16 }}>
+                    <p style={{ fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:10,color:"#6b7280",marginBottom:6,letterSpacing:"0.06em",textTransform:"uppercase" }}>Agenda</p>
                     <p style={{ fontSize:12,color:"#6b7280",fontFamily:"'DM Sans',sans-serif",lineHeight:1.7 }}>{form.agenda}</p>
                   </div>
                 )}
@@ -896,11 +902,11 @@ const Chat = () => {
           )}
 
           {/* Navigation */}
-          <div style={{ display:"flex",justifyContent:"space-between",marginTop:28,paddingTop:20,borderTop:"1px solid #f3f4f6" }}>
+          <div className="flex justify-between mt-6 pt-5" style={{ borderTop:"1px solid #f3f4f6" }}>
             <button onClick={()=>step>1&&setStep(s=>s-1)}
-              style={{ padding:"10px 24px",borderRadius:12,border:"1.5px solid #e5e7eb",
+              style={{ padding:"10px 20px",borderRadius:12,border:"1.5px solid #e5e7eb",
                 background:"#fff",color:step===1?"#d1d5db":"#374151",
-                fontFamily:"'DM Sans',sans-serif",fontWeight:600,fontSize:13,
+                fontFamily:"'DM Sans',sans-serif",fontWeight:600,fontSize:12,
                 cursor:step===1?"not-allowed":"pointer",transition:"all 0.15s" }}>
               Back
             </button>
@@ -912,22 +918,22 @@ const Chat = () => {
                   if(step===3&&(!form.title||!form.name||!form.email)) return toast.error("Please fill required fields");
                   setStep(s=>s+1);
                 }}
-                style={{ padding:"10px 28px",borderRadius:12,border:"none",
+                style={{ padding:"10px 24px",borderRadius:12,border:"none",
                   background:"linear-gradient(135deg,#4f46e5,#6366f1)",color:"#fff",
-                  fontFamily:"'DM Sans',sans-serif",fontWeight:600,fontSize:13,cursor:"pointer",
+                  fontFamily:"'DM Sans',sans-serif",fontWeight:600,fontSize:12,cursor:"pointer",
                   boxShadow:"0 4px 14px rgba(79,70,229,0.3)",transition:"all 0.15s" }}>
                 Continue
               </button>
             ) : (
               <button onClick={handleSubmit} disabled={submitting}
-                style={{ padding:"10px 32px",borderRadius:12,border:"none",
+                style={{ padding:"10px 24px",borderRadius:12,border:"none",
                   background:submitting?"#a5b4fc":"linear-gradient(135deg,#4f46e5,#6366f1)",color:"#fff",
-                  fontFamily:"'DM Sans',sans-serif",fontWeight:700,fontSize:13,
+                  fontFamily:"'DM Sans',sans-serif",fontWeight:700,fontSize:12,
                   cursor:submitting?"not-allowed":"pointer",boxShadow:"0 4px 14px rgba(79,70,229,0.3)",
-                  display:"flex",alignItems:"center",gap:8 }}>
+                  display:"flex",alignItems:"center",gap:7 }}>
                 {submitting
-                  ? <><div style={{ width:14,height:14,border:"2px solid rgba(255,255,255,0.4)",borderTopColor:"#fff",borderRadius:"50%",animation:"spin 0.7s linear infinite" }}/> Scheduling...</>
-                  : <><Icon name="calendar" size={14} color="#fff" /> Confirm Meeting</>
+                  ? <><div style={{ width:13,height:13,border:"2px solid rgba(255,255,255,0.4)",borderTopColor:"#fff",borderRadius:"50%",animation:"spin 0.7s linear infinite" }}/> Scheduling...</>
+                  : <><Icon name="calendar" size={13} color="#fff" /> Confirm Meeting</>
                 }
               </button>
             )}

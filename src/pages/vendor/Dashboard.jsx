@@ -125,9 +125,9 @@ const VendorDashboard = () => {
     <Layout>
 
       {/* Header */}
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-gray-800">
+          <h1 className="text-xl sm:text-2xl font-bold text-gray-800">
             Welcome back, {user?.name}!
           </h1>
           <p className="text-gray-400 text-sm mt-0.5">
@@ -136,7 +136,7 @@ const VendorDashboard = () => {
         </div>
         <button
           onClick={fetchData}
-          className="flex items-center gap-2 bg-slate-900 border border-slate-700 text-slate-300 hover:text-white hover:border-indigo-500/50 px-4 py-2 rounded-xl text-sm font-medium transition-all"
+          className="flex items-center gap-2 bg-slate-900 border border-slate-700 text-slate-300 hover:text-white hover:border-indigo-500/50 px-4 py-2 rounded-xl text-sm font-medium transition-all self-start sm:self-auto"
         >
           <RefreshCw className="w-4 h-4" />
           Refresh
@@ -149,7 +149,7 @@ const VendorDashboard = () => {
           <Link to="/tickets">
             <div className="bg-red-50 border border-red-200 rounded-2xl p-4 flex items-center justify-between hover:bg-red-100 transition">
               <div className="flex items-center gap-3">
-                <AlertTriangle className="w-5 h-5 text-red-600" />
+                <AlertTriangle className="w-5 h-5 text-red-600 shrink-0" />
                 <div>
                   <p className="font-semibold text-red-800 text-sm">
                     {unassignedTickets.length} Unassigned Ticket{unassignedTickets.length > 1 ? "s" : ""}
@@ -157,7 +157,7 @@ const VendorDashboard = () => {
                   <p className="text-red-600 text-xs">Assign to staff immediately</p>
                 </div>
               </div>
-              <ArrowRight className="w-4 h-4 text-red-600" />
+              <ArrowRight className="w-4 h-4 text-red-600 shrink-0" />
             </div>
           </Link>
         )}
@@ -165,7 +165,7 @@ const VendorDashboard = () => {
           <Link to="/tickets">
             <div className="bg-orange-50 border border-orange-200 rounded-2xl p-4 flex items-center justify-between hover:bg-orange-100 transition">
               <div className="flex items-center gap-3">
-                <AlertCircle className="w-5 h-5 text-orange-600" />
+                <AlertCircle className="w-5 h-5 text-orange-600 shrink-0" />
                 <div>
                   <p className="font-semibold text-orange-800 text-sm">
                     {highPriorityTickets.length} High Priority Open Ticket{highPriorityTickets.length > 1 ? "s" : ""}
@@ -173,20 +173,20 @@ const VendorDashboard = () => {
                   <p className="text-orange-600 text-xs">Needs urgent attention</p>
                 </div>
               </div>
-              <ArrowRight className="w-4 h-4 text-orange-600" />
+              <ArrowRight className="w-4 h-4 text-orange-600 shrink-0" />
             </div>
           </Link>
         )}
       </div>
 
-      {/* Main Layout */}
-      <div className="flex gap-6">
+      {/* Main Layout — stacks on mobile, side-by-side on xl */}
+      <div className="flex flex-col xl:flex-row gap-6">
 
         {/* Left — Main Content */}
         <div className="flex-1 min-w-0">
 
           {/* Stats Grid */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
             {[
               { to: "/vendor/staff", icon: UserCog, color: "blue", count: staff.length, label: "Total Staff", badge: "Team", badgeColor: "blue" },
               { to: "/tickets", icon: Ticket, color: "indigo", count: tickets.length, label: "Total Tickets", badge: "All Time", badgeColor: "indigo" },
@@ -194,16 +194,16 @@ const VendorDashboard = () => {
               { to: "/tickets", icon: CheckCircle2, color: "green", count: closedTickets.length, label: "Resolved", badge: `${resolveRate}%`, badgeColor: "green" },
             ].map((item) => (
               <Link key={item.label} to={item.to} className="block group">
-                <div className={`bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-${item.color}-500/40 hover:bg-slate-800/80 transition-all duration-300`}>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className={`w-10 h-10 bg-${item.color}-500/10 border border-${item.color}-500/20 rounded-xl flex items-center justify-center group-hover:bg-${item.color}-500/20 transition-colors`}>
-                      <item.icon className={`w-5 h-5 text-${item.color}-400`} />
+                <div className={`bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 hover:border-${item.color}-500/40 hover:bg-slate-800/80 transition-all duration-300`}>
+                  <div className="flex items-center justify-between mb-3 sm:mb-4">
+                    <div className={`w-9 h-9 sm:w-10 sm:h-10 bg-${item.color}-500/10 border border-${item.color}-500/20 rounded-xl flex items-center justify-center group-hover:bg-${item.color}-500/20 transition-colors`}>
+                      <item.icon className={`w-4 h-4 sm:w-5 sm:h-5 text-${item.color}-400`} />
                     </div>
-                    <span className={`text-xs font-medium text-${item.badgeColor}-400 bg-${item.badgeColor}-500/10 border border-${item.badgeColor}-500/20 px-2 py-0.5 rounded-lg`}>
+                    <span className={`text-xs font-medium text-${item.badgeColor}-400 bg-${item.badgeColor}-500/10 border border-${item.badgeColor}-500/20 px-2 py-0.5 rounded-lg hidden sm:inline`}>
                       {item.badge}
                     </span>
                   </div>
-                  <p className="text-3xl font-bold text-white mb-1">{item.count}</p>
+                  <p className="text-2xl sm:text-3xl font-bold text-white mb-1">{item.count}</p>
                   <p className="text-slate-500 text-xs uppercase tracking-wider">{item.label}</p>
                 </div>
               </Link>
@@ -212,43 +212,43 @@ const VendorDashboard = () => {
 
           {/* Ticket Breakdown + Pie */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
-            <div className="lg:col-span-2 bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
+            <div className="lg:col-span-2 bg-white rounded-2xl p-5 sm:p-6 border border-gray-100 shadow-sm">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-base font-semibold text-gray-800">Ticket Overview</h2>
                 <Activity className="w-4 h-4 text-gray-400" />
               </div>
-              <div className="grid grid-cols-3 gap-4 mb-5">
-                <div className="text-center p-4 bg-yellow-50 rounded-xl border border-yellow-100">
-                  <Clock className="w-5 h-5 text-yellow-500 mx-auto mb-1" />
-                  <p className="text-2xl font-bold text-yellow-600">{openTickets.length}</p>
+              <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-5">
+                <div className="text-center p-3 sm:p-4 bg-yellow-50 rounded-xl border border-yellow-100">
+                  <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-yellow-500 mx-auto mb-1" />
+                  <p className="text-xl sm:text-2xl font-bold text-yellow-600">{openTickets.length}</p>
                   <p className="text-yellow-600 text-xs font-medium mt-1">Open</p>
                 </div>
-                <div className="text-center p-4 bg-blue-50 rounded-xl border border-blue-100">
-                  <TrendingUp className="w-5 h-5 text-blue-500 mx-auto mb-1" />
-                  <p className="text-2xl font-bold text-blue-600">{inprogressTickets.length}</p>
+                <div className="text-center p-3 sm:p-4 bg-blue-50 rounded-xl border border-blue-100">
+                  <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 text-blue-500 mx-auto mb-1" />
+                  <p className="text-xl sm:text-2xl font-bold text-blue-600">{inprogressTickets.length}</p>
                   <p className="text-blue-600 text-xs font-medium mt-1">In Progress</p>
                 </div>
-                <div className="text-center p-4 bg-green-50 rounded-xl border border-green-100">
-                  <CheckCircle2 className="w-5 h-5 text-green-500 mx-auto mb-1" />
-                  <p className="text-2xl font-bold text-green-600">{closedTickets.length}</p>
+                <div className="text-center p-3 sm:p-4 bg-green-50 rounded-xl border border-green-100">
+                  <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-green-500 mx-auto mb-1" />
+                  <p className="text-xl sm:text-2xl font-bold text-green-600">{closedTickets.length}</p>
                   <p className="text-green-600 text-xs font-medium mt-1">Closed</p>
                 </div>
               </div>
 
               {/* Extra stats */}
-              <div className="grid grid-cols-3 gap-3 mb-5">
-                <div className="bg-gray-50 rounded-xl p-3 text-center">
-                  <p className="text-lg font-bold text-gray-800">{uniqueCustomers.length}</p>
+              <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-5">
+                <div className="bg-gray-50 rounded-xl p-2 sm:p-3 text-center">
+                  <p className="text-base sm:text-lg font-bold text-gray-800">{uniqueCustomers.length}</p>
                   <p className="text-xs text-gray-400 mt-0.5">Customers</p>
                 </div>
-                <div className="bg-gray-50 rounded-xl p-3 text-center">
-                  <p className="text-lg font-bold text-red-600">
+                <div className="bg-gray-50 rounded-xl p-2 sm:p-3 text-center">
+                  <p className="text-base sm:text-lg font-bold text-red-600">
                     {tickets.filter(t => t.priority === "high").length}
                   </p>
                   <p className="text-xs text-gray-400 mt-0.5">High Priority</p>
                 </div>
-                <div className="bg-gray-50 rounded-xl p-3 text-center">
-                  <p className="text-lg font-bold text-orange-600">
+                <div className="bg-gray-50 rounded-xl p-2 sm:p-3 text-center">
+                  <p className="text-base sm:text-lg font-bold text-orange-600">
                     {unassignedTickets.length}
                   </p>
                   <p className="text-xs text-gray-400 mt-0.5">Unassigned</p>
@@ -273,7 +273,7 @@ const VendorDashboard = () => {
             </div>
 
             {/* Pie Chart */}
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col">
+            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 flex flex-col">
               <div className="mb-3">
                 <p className="text-xs text-slate-500 uppercase tracking-wider mb-1">Status Split</p>
                 <h3 className="text-white font-bold">Distribution</h3>
@@ -305,13 +305,13 @@ const VendorDashboard = () => {
           </div>
 
           {/* Area Chart */}
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 mb-6">
-            <div className="flex items-center justify-between mb-5">
+          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 mb-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
               <div>
                 <p className="text-xs text-slate-500 uppercase tracking-wider mb-1">Ticket Volume</p>
                 <h3 className="text-white font-bold">Last 6 Months Activity</h3>
               </div>
-              <div className="flex items-center gap-4 text-xs">
+              <div className="flex items-center gap-3 sm:gap-4 text-xs flex-wrap">
                 <span className="flex items-center gap-1.5 text-yellow-400">
                   <span className="w-2 h-2 rounded-full bg-yellow-400 inline-block" />Open
                 </span>
@@ -352,7 +352,7 @@ const VendorDashboard = () => {
 
           {/* Staff Bar Chart */}
           {staffBarData.length > 0 && (
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 mb-6">
+            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 mb-6">
               <div className="flex items-center justify-between mb-5">
                 <div>
                   <p className="text-xs text-slate-500 uppercase tracking-wider mb-1">Staff Analytics</p>
@@ -374,7 +374,7 @@ const VendorDashboard = () => {
           )}
 
           {/* Staff Performance Table */}
-          <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 mb-6">
+          <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 sm:p-6 mb-6">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-base font-semibold text-gray-800">Staff Performance</h2>
               <Link to="/vendor/staff" className="text-indigo-600 text-sm hover:underline flex items-center gap-1">
@@ -389,15 +389,15 @@ const VendorDashboard = () => {
                 </Link>
               </div>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm">
+              <div className="overflow-x-auto -mx-5 sm:-mx-6 px-5 sm:px-6">
+                <table className="w-full text-sm min-w-[560px]">
                   <thead>
                     <tr className="text-left text-gray-500 border-b border-gray-100">
                       <th className="pb-3 font-medium">Staff Member</th>
-                      <th className="pb-3 font-medium">Email</th>
+                      <th className="pb-3 font-medium hidden sm:table-cell">Email</th>
                       <th className="pb-3 font-medium text-center">Assigned</th>
                       <th className="pb-3 font-medium text-center">Resolved</th>
-                      <th className="pb-3 font-medium">Performance</th>
+                      <th className="pb-3 font-medium hidden md:table-cell">Performance</th>
                       <th className="pb-3 font-medium text-center">Grade</th>
                     </tr>
                   </thead>
@@ -412,32 +412,32 @@ const VendorDashboard = () => {
                       return (
                         <tr key={member._id} className="hover:bg-gray-50 transition">
                           <td className="py-4">
-                            <div className="flex items-center gap-3">
+                            <div className="flex items-center gap-2 sm:gap-3">
                               {member.profileImage ? (
                                 <img src={member.profileImage} alt={member.name}
-                                  className="w-9 h-9 rounded-full object-cover" />
+                                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover shrink-0" />
                               ) : (
-                                <div className="w-9 h-9 bg-indigo-100 rounded-full flex items-center justify-center">
+                                <div className="w-8 h-8 sm:w-9 sm:h-9 bg-indigo-100 rounded-full flex items-center justify-center shrink-0">
                                   <span className="text-indigo-600 font-bold text-sm">
                                     {member.name.charAt(0).toUpperCase()}
                                   </span>
                                 </div>
                               )}
-                              <span className="font-medium text-gray-800">{member.name}</span>
+                              <span className="font-medium text-gray-800 truncate max-w-[80px] sm:max-w-none">{member.name}</span>
                             </div>
                           </td>
-                          <td className="py-4 text-gray-500">{member.email}</td>
+                          <td className="py-4 text-gray-500 hidden sm:table-cell">{member.email}</td>
                           <td className="py-4 text-center">
-                            <span className="bg-blue-50 text-blue-600 px-3 py-1 rounded-full text-xs font-medium">
+                            <span className="bg-blue-50 text-blue-600 px-2 sm:px-3 py-1 rounded-full text-xs font-medium">
                               {member.assignedCount}
                             </span>
                           </td>
                           <td className="py-4 text-center">
-                            <span className="bg-green-50 text-green-600 px-3 py-1 rounded-full text-xs font-medium">
+                            <span className="bg-green-50 text-green-600 px-2 sm:px-3 py-1 rounded-full text-xs font-medium">
                               {member.closedCount}
                             </span>
                           </td>
-                          <td className="py-4 w-32">
+                          <td className="py-4 w-32 hidden md:table-cell">
                             <div className="flex items-center gap-2">
                               <div className="flex-1 bg-gray-100 rounded-full h-2">
                                 <div
@@ -466,7 +466,7 @@ const VendorDashboard = () => {
           </div>
 
           {/* Recent Tickets */}
-          <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+          <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 sm:p-6">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-base font-semibold text-gray-800">Recent Tickets</h2>
               <Link to="/tickets" className="text-indigo-600 text-sm hover:underline flex items-center gap-1">
@@ -486,20 +486,20 @@ const VendorDashboard = () => {
                       }`} />
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-medium text-gray-800 truncate">{ticket.title}</p>
-                        <p className="text-xs text-gray-400">
+                        <p className="text-xs text-gray-400 truncate">
                           {ticket.customerId?.name} •{" "}
                           {ticket.assignedTo ? `Staff: ${ticket.assignedTo.name}` : "Unassigned"}
                         </p>
                       </div>
-                      <div className="flex items-center gap-2 shrink-0">
-                        <span className={`text-xs px-2.5 py-1 rounded-full font-medium ${
+                      <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                        <span className={`text-xs px-2 sm:px-2.5 py-1 rounded-full font-medium ${
                           ticket.priority === "high" ? "bg-red-100 text-red-600" :
                           ticket.priority === "medium" ? "bg-orange-100 text-orange-600" :
                           "bg-gray-100 text-gray-500"
                         }`}>
                           {ticket.priority}
                         </span>
-                        <span className="text-xs text-gray-400">
+                        <span className="text-xs text-gray-400 hidden sm:inline">
                           {new Date(ticket.createdAt).toLocaleDateString("en-PK", {
                             day: "numeric", month: "short"
                           })}
@@ -513,8 +513,8 @@ const VendorDashboard = () => {
           </div>
         </div>
 
-        {/* Right Panel */}
-        <div className="w-64 shrink-0 space-y-4">
+        {/* Right Panel — full width on mobile, fixed sidebar on xl */}
+        <div className="w-full xl:w-64 xl:shrink-0 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-4">
 
           {/* Company Summary */}
           <div className="bg-gradient-to-br from-indigo-600 to-purple-700 rounded-2xl p-5 text-white">

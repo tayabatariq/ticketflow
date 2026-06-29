@@ -41,7 +41,8 @@ const AllCustomers = () => {
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-3 gap-4 mb-6">
+      {/* <div className="grid grid-cols-3 gap-4 mb-6"> */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
         <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
           <p className="text-2xl font-bold text-gray-800">{customers.length}</p>
           <p className="text-gray-500 text-sm mt-1">Total Customers</p>

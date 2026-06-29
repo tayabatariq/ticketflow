@@ -20,7 +20,7 @@ const CORE_FEATURES = [
     summary:
       "Run unlimited companies on one platform. Every vendor is fully isolated — separate staff, separate tickets, separate analytics. Zero data bleed.",
     bullets: [
-      "Tenant-scoped MongoDB queries by design",
+      "Teant-scoped MongoDB queries by design",
       "Vendors can never access each other's data",
       "Super Admin oversees all from a single panel",
       "Instant vendor onboarding with approval flow",

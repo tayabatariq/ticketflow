@@ -87,7 +87,9 @@ const ManageStaff = () => {
     <Layout>
       {/* Header */}
       <div className="mb-6 flex items-center justify-between">
-        <div>
+        <div  className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+
+        <div> 
           <h1 className="text-2xl font-bold text-gray-800">Manage Staff</h1>
           <p className="text-gray-500 mt-1">Apni team manage karein</p>
         </div>
@@ -97,10 +99,13 @@ const ManageStaff = () => {
         >
           + Add Staff
         </button>
+        </div>
+
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-3 gap-4 mb-6">
+      {/* <div className="grid  grid-cols-3 gap-4 mb-6"> */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
         <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
           <p className="text-2xl font-bold text-gray-800">{staff.length}</p>
           <p className="text-gray-500 text-sm mt-1">Total Staff</p>

@@ -72,16 +72,16 @@ const DarkTooltip = ({ active, payload, label }) => {
 
 const StatCard = ({ to, icon: Icon, color, count, label, badge, badgeColor }) => (
   <Link to={to} className="block group">
-    <div className={`bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-${color}-500/40 hover:bg-slate-800/80 transition-all duration-300`}>
-      <div className="flex items-center justify-between mb-4">
-        <div className={`w-10 h-10 bg-${color}-500/10 border border-${color}-500/20 rounded-xl flex items-center justify-center group-hover:bg-${color}-500/20 transition-colors`}>
-          <Icon className={`w-5 h-5 text-${color}-400`} />
+    <div className={`bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 hover:border-${color}-500/40 hover:bg-slate-800/80 transition-all duration-300`}>
+      <div className="flex items-center justify-between mb-3 sm:mb-4">
+        <div className={`w-9 h-9 sm:w-10 sm:h-10 bg-${color}-500/10 border border-${color}-500/20 rounded-xl flex items-center justify-center group-hover:bg-${color}-500/20 transition-colors`}>
+          <Icon className={`w-4 h-4 sm:w-5 sm:h-5 text-${color}-400`} />
         </div>
-        <span className={`text-xs font-medium text-${badgeColor || color}-400 bg-${badgeColor || color}-500/10 border border-${badgeColor || color}-500/20 px-2 py-0.5 rounded-lg`}>
+        <span className={`text-xs font-medium text-${badgeColor || color}-400 bg-${badgeColor || color}-500/10 border border-${badgeColor || color}-500/20 px-2 py-0.5 rounded-lg hidden sm:inline`}>
           {badge}
         </span>
       </div>
-      <p className="text-3xl font-bold text-white mb-1">{count}</p>
+      <p className="text-2xl sm:text-3xl font-bold text-white mb-1">{count}</p>
       <p className="text-slate-500 text-xs uppercase tracking-wider">{label}</p>
     </div>
   </Link>
@@ -201,16 +201,16 @@ const Dashboard = () => {
     <Layout>
 
       {/* Header */}
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-gray-800">Super Admin Dashboard</h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-gray-800">Super Admin Dashboard</h1>
           <p className="text-gray-400 text-sm mt-0.5">
             Last updated: {lastRefresh.toLocaleTimeString()}
           </p>
         </div>
         <button
           onClick={fetchData}
-          className="flex items-center gap-2 bg-slate-900 border border-slate-700 text-slate-300 hover:text-white hover:border-indigo-500/50 px-4 py-2 rounded-xl text-sm font-medium transition-all"
+          className="flex items-center gap-2 bg-slate-900 border border-slate-700 text-slate-300 hover:text-white hover:border-indigo-500/50 px-4 py-2 rounded-xl text-sm font-medium transition-all self-start sm:self-auto"
         >
           <RefreshCw className="w-4 h-4" />
           Refresh
@@ -222,7 +222,7 @@ const Dashboard = () => {
         <Link to="/admin/vendors">
           <div className="bg-yellow-50 border border-yellow-200 rounded-2xl p-4 mb-6 flex items-center justify-between hover:bg-yellow-100 transition">
             <div className="flex items-center gap-3">
-              <AlertCircle className="w-5 h-5 text-yellow-600" />
+              <AlertCircle className="w-5 h-5 text-yellow-600 shrink-0" />
               <div>
                 <p className="font-semibold text-yellow-800 text-sm">
                   {pendingVendors.length} Vendor{pendingVendors.length > 1 ? "s" : ""} Waiting for Approval
@@ -230,19 +230,19 @@ const Dashboard = () => {
                 <p className="text-yellow-600 text-xs">Click to review and approve</p>
               </div>
             </div>
-            <ArrowRight className="w-4 h-4 text-yellow-600" />
+            <ArrowRight className="w-4 h-4 text-yellow-600 shrink-0" />
           </div>
         </Link>
       )}
 
-      {/* Main Layout — Left + Right */}
-      <div className="flex gap-6">
+      {/* Main Layout — stacks on mobile, side-by-side on xl */}
+      <div className="flex flex-col xl:flex-row gap-6">
 
         {/* Left — Main Content */}
         <div className="flex-1 min-w-0">
 
           {/* Stats Grid */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
             <StatCard
               to="/admin/vendors"
               icon={Building2}
@@ -279,25 +279,25 @@ const Dashboard = () => {
 
           {/* Ticket Breakdown + Resolution */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
-            <div className="lg:col-span-2 bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
+            <div className="lg:col-span-2 bg-white rounded-2xl p-5 sm:p-6 border border-gray-100 shadow-sm">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-base font-semibold text-gray-800">Ticket Breakdown</h2>
                 <Activity className="w-4 h-4 text-gray-400" />
               </div>
-              <div className="grid grid-cols-3 gap-4 mb-5">
-                <div className="text-center p-4 bg-yellow-50 rounded-xl border border-yellow-100">
-                  <Clock className="w-5 h-5 text-yellow-500 mx-auto mb-1" />
-                  <p className="text-2xl font-bold text-yellow-600">{openTickets.length}</p>
+              <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-5">
+                <div className="text-center p-3 sm:p-4 bg-yellow-50 rounded-xl border border-yellow-100">
+                  <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-yellow-500 mx-auto mb-1" />
+                  <p className="text-xl sm:text-2xl font-bold text-yellow-600">{openTickets.length}</p>
                   <p className="text-yellow-600 text-xs font-medium mt-1">Open</p>
                 </div>
-                <div className="text-center p-4 bg-blue-50 rounded-xl border border-blue-100">
-                  <TrendingUp className="w-5 h-5 text-blue-500 mx-auto mb-1" />
-                  <p className="text-2xl font-bold text-blue-600">{inprogressTickets.length}</p>
+                <div className="text-center p-3 sm:p-4 bg-blue-50 rounded-xl border border-blue-100">
+                  <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 text-blue-500 mx-auto mb-1" />
+                  <p className="text-xl sm:text-2xl font-bold text-blue-600">{inprogressTickets.length}</p>
                   <p className="text-blue-600 text-xs font-medium mt-1">In Progress</p>
                 </div>
-                <div className="text-center p-4 bg-green-50 rounded-xl border border-green-100">
-                  <CheckCircle2 className="w-5 h-5 text-green-500 mx-auto mb-1" />
-                  <p className="text-2xl font-bold text-green-600">{closedTickets.length}</p>
+                <div className="text-center p-3 sm:p-4 bg-green-50 rounded-xl border border-green-100">
+                  <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-green-500 mx-auto mb-1" />
+                  <p className="text-xl sm:text-2xl font-bold text-green-600">{closedTickets.length}</p>
                   <p className="text-green-600 text-xs font-medium mt-1">Closed</p>
                 </div>
               </div>
@@ -323,7 +323,7 @@ const Dashboard = () => {
             </div>
 
             {/* Radial */}
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col">
+            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 flex flex-col">
               <div className="mb-3">
                 <p className="text-xs text-slate-500 uppercase tracking-wider mb-1">Resolution Rate</p>
                 <h3 className="text-white font-bold">Ticket Completion</h3>
@@ -369,7 +369,7 @@ const Dashboard = () => {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
 
             {/* Area Chart */}
-            <div className="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl p-6">
+            <div className="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6">
               <div className="flex items-center justify-between mb-5">
                 <div>
                   <p className="text-xs text-slate-500 uppercase tracking-wider mb-1">Ticket Volume</p>
@@ -405,7 +405,7 @@ const Dashboard = () => {
             </div>
 
             {/* Pie Chart */}
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col">
+            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 flex flex-col">
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <p className="text-xs text-slate-500 uppercase tracking-wider mb-1">Status Split</p>
@@ -443,7 +443,7 @@ const Dashboard = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
 
             {/* Priority */}
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6">
               <div className="flex items-center justify-between mb-5">
                 <div>
                   <p className="text-xs text-slate-500 uppercase tracking-wider mb-1">Priority Levels</p>
@@ -507,7 +507,7 @@ const Dashboard = () => {
             </div>
 
             {/* Vendor Growth Bar */}
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6">
               <div className="flex items-center justify-between mb-5">
                 <div>
                   <p className="text-xs text-slate-500 uppercase tracking-wider mb-1">Vendor Growth</p>
@@ -538,7 +538,7 @@ const Dashboard = () => {
 
           {/* Recent Vendors + Recent Tickets */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+            <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 sm:p-6">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-base font-semibold text-gray-800">Recent Vendors</h2>
                 <Link to="/admin/vendors" className="text-indigo-600 text-sm hover:underline flex items-center gap-1">
@@ -549,7 +549,7 @@ const Dashboard = () => {
                 {vendors.slice(0, 4).map(vendor => (
                   <Link to={`/admin/vendors/${vendor._id}`} key={vendor._id}>
                     <div className="flex items-center gap-3 hover:bg-gray-50 p-2 rounded-xl transition">
-                      <div className="w-9 h-9 bg-indigo-100 rounded-full flex items-center justify-center">
+                      <div className="w-9 h-9 bg-indigo-100 rounded-full flex items-center justify-center shrink-0">
                         <span className="text-indigo-600 font-bold text-sm">
                           {vendor.companyName.charAt(0).toUpperCase()}
                         </span>
@@ -558,7 +558,7 @@ const Dashboard = () => {
                         <p className="text-sm font-medium text-gray-800 truncate">{vendor.companyName}</p>
                         <p className="text-xs text-gray-400 truncate">{vendor.email}</p>
                       </div>
-                      <span className={`text-xs px-2.5 py-1 rounded-full font-medium shrink-0 ${
+                      <span className={`text-xs px-2 sm:px-2.5 py-1 rounded-full font-medium shrink-0 ${
                         vendor.isApproved ? "bg-green-100 text-green-700" : "bg-yellow-100 text-yellow-700"
                       }`}>
                         {vendor.isApproved ? "Approved" : "Pending"}
@@ -569,7 +569,7 @@ const Dashboard = () => {
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+            <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 sm:p-6">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-base font-semibold text-gray-800">Recent Tickets</h2>
                 <Link to="/tickets" className="text-indigo-600 text-sm hover:underline flex items-center gap-1">
@@ -586,9 +586,9 @@ const Dashboard = () => {
                       }`} />
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-medium text-gray-800 truncate">{ticket.title}</p>
-                        <p className="text-xs text-gray-400">{ticket.customerId?.name} • {ticket.vendorId?.companyName}</p>
+                        <p className="text-xs text-gray-400 truncate">{ticket.customerId?.name} • {ticket.vendorId?.companyName}</p>
                       </div>
-                      <span className={`text-xs px-2.5 py-1 rounded-full font-medium shrink-0 ${
+                      <span className={`text-xs px-2 sm:px-2.5 py-1 rounded-full font-medium shrink-0 ${
                         ticket.priority === "high" ? "bg-red-100 text-red-600" :
                         ticket.priority === "medium" ? "bg-orange-100 text-orange-600" :
                         "bg-gray-100 text-gray-500"
@@ -603,11 +603,11 @@ const Dashboard = () => {
           </div>
         </div>
 
-        {/* Right Panel — System Info */}
-        <div className="w-72 shrink-0 space-y-4">
+        {/* Right Panel — full width on mobile, fixed sidebar on xl */}
+        <div className="w-full xl:w-72 xl:shrink-0 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-4">
 
           {/* System Status */}
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:col-span-2 xl:col-span-1">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-white font-semibold text-sm">System Status</h3>
               <div className="flex items-center gap-1.5">
@@ -615,7 +615,7 @@ const Dashboard = () => {
                 <span className="text-green-400 text-xs">All Systems Go</span>
               </div>
             </div>
-            <div className="space-y-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-2">
               {rightPanelItems.map((item) => (
                 <div
                   key={item.id}
@@ -623,16 +623,16 @@ const Dashboard = () => {
                   onClick={() => setActivePanel(activePanel === item.id ? null : item.id)}
                 >
                   <div className="flex items-center gap-3">
-                    <div className={`w-8 h-8 bg-${item.color}-500/10 border border-${item.color}-500/20 rounded-lg flex items-center justify-center`}>
+                    <div className={`w-8 h-8 bg-${item.color}-500/10 border border-${item.color}-500/20 rounded-lg flex items-center justify-center shrink-0`}>
                       <item.icon className={`w-4 h-4 text-${item.color}-400`} />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-slate-200 text-xs font-medium">{item.label}</p>
-                      <p className="text-slate-500 text-xs">{item.desc}</p>
+                      <p className="text-slate-500 text-xs truncate">{item.desc}</p>
                     </div>
                   </div>
                   {item.badge > 0 ? (
-                    <span className="bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">
+                    <span className="bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold shrink-0">
                       {item.badge}
                     </span>
                   ) : (
