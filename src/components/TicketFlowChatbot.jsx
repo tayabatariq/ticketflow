@@ -133,7 +133,7 @@ export default function TicketFlowChatbot() {
   }, [messages, loading]);
 
  const callAPI = async (msgs) => {
-  const response = await fetch("http://localhost:8000/api/chatbot/chat", {
+  const response = await fetch("https://ticketflow-backend-one.vercel.app/api/chatbot/chat", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({

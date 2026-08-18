@@ -28,7 +28,7 @@ export default function Contact() {
 
     try {
       // replace with your real backend endpoint domain
-      const response = await fetch('http://localhost:8000/api/contact', {
+      const response = await fetch('https://ticketflow-backend-one.vercel.app/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
