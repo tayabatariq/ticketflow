@@ -20,7 +20,7 @@ export  function AboutSection() {
           Inside the Framework
         </span>
         <h2 className="font-['Syne'] text-3xl md:text-5xl font-extrabold text-slate-100 tracking-tight mt-3 mb-4 leading-tight">
-          Engineering a seamless support ecosystem.
+          Engineering a seamless support ecosystems.
         </h2>
         <p className="text-slate-400 text-base md:text-lg leading-relaxed">
           TicketFlow isn't just another ticketing tool. It is a highly optimized, multi-tenant infrastructure built to bridge the gap between enterprise vendors, support staff, and end consumers in absolute real-time.

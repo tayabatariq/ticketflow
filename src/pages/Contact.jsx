@@ -54,7 +54,7 @@ export default function Contact() {
       <section className="pt-24 pb-16 px-6 max-w-4xl mx-auto text-center relative">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-indigo-500/[0.03] rounded-full blur-[120px] pointer-events-none" />
         <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-indigo-400">
-          Inbound Gateways
+          Inbound Gateway
         </span>
         <h1 className="font-['Syne'] text-4xl md:text-6xl font-extrabold text-slate-100 tracking-tight mt-3 mb-4">
           Connect with Core.
