@@ -325,7 +325,7 @@ ticketSchema.pre('find', function() {
       {/* GLOBAL FOOTER IMPORT RENDER */}
       <Footer />
     </div>
-<Footer/>
+
     </>
   );
 }
